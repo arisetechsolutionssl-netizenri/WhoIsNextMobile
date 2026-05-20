@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme — actual theming is handled by Compose DocQueueTheme -->
+    <style name="Theme.DocQueue" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

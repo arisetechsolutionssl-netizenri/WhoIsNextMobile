@@ -1,0 +1,44 @@
+package com.whoisnext.app
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.navigation.compose.rememberNavController
+import com.whoisnext.app.bluetooth.BluetoothService
+import com.whoisnext.app.theme.DocQueueTheme
+import com.whoisnext.app.ui.DocQueueNavGraph
+
+class MainActivity : ComponentActivity() {
+
+    /**
+     * BluetoothService is scoped to the Activity so it survives
+     * Compose navigation between screens within the same session.
+     * The service is NOT a ViewModel — it holds OS resources
+     * (sockets, streams) and is managed manually here.
+     */
+    private lateinit var bluetoothService: BluetoothService
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        bluetoothService = BluetoothService(applicationContext)
+
+        setContent {
+            DocQueueTheme {
+                val navController = rememberNavController()
+                DocQueueNavGraph(
+                    navController    = navController,
+                    bluetoothService = bluetoothService
+                )
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        // Clean up Bluetooth resources when the app is fully closed
+        bluetoothService.disconnect()
+    }
+}
