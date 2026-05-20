@@ -17,9 +17,34 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    applicationVariants.all {
+        outputs.all {
+
+            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
+
+            val appName = "WholsNext"
+            val versionName = "1.0"
+            val buildType = name
+
+            val newApkName = "${appName}-${versionName}-${buildType}.apk"
+
+            output.outputFileName = newApkName
+        }
+    }
+
     buildTypes {
+//        release {
+//            isMinifyEnabled = false
+//            proguardFiles(
+//                getDefaultProguardFile("proguard-android-optimize.txt"),
+//                "proguard-rules.pro"
+//            )
+//        }
+
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

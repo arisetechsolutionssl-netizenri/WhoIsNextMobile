@@ -40,7 +40,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.DocQueue">
+        android:theme="@style/Theme.WhoIsNext">
 
         <activity
             android:name=".MainActivity"

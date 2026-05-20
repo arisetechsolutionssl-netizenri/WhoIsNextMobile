@@ -113,7 +113,7 @@ fun DeviceListScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Select ESP32 Device") },
+                title = { Text("Select the Device to Connect") },
                 actions = {
                     IconButton(onClick = { refreshDevices() }) {
                         Icon(Icons.Outlined.Refresh, contentDescription = "Refresh")

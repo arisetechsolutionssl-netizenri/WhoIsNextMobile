@@ -52,7 +52,7 @@ private val DarkColors = darkColorScheme(
 )
 
 @Composable
-fun DocQueueTheme(
+fun WhoIsNextTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic colour requires Android 12+
     dynamicColor: Boolean = true,

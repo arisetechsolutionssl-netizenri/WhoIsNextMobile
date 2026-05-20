@@ -6,8 +6,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.navigation.compose.rememberNavController
 import com.whoisnext.app.bluetooth.BluetoothService
-import com.whoisnext.app.theme.DocQueueTheme
-import com.whoisnext.app.ui.DocQueueNavGraph
+import com.whoisnext.app.theme.WhoIsNextTheme
+import com.whoisnext.app.ui.WhoIsNextThemeeNavGraph
+
 
 class MainActivity : ComponentActivity() {
 
@@ -26,9 +27,9 @@ class MainActivity : ComponentActivity() {
         bluetoothService = BluetoothService(applicationContext)
 
         setContent {
-            DocQueueTheme {
+            WhoIsNextTheme{
                 val navController = rememberNavController()
-                DocQueueNavGraph(
+                WhoIsNextThemeeNavGraph(
                     navController    = navController,
                     bluetoothService = bluetoothService
                 )

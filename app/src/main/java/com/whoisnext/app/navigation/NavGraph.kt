@@ -18,7 +18,7 @@ object Routes {
 }
 
 @Composable
-fun DocQueueNavGraph(
+fun WhoIsNextThemeeNavGraph(
     navController    : NavHostController,
     bluetoothService : BluetoothService
 ) {
