@@ -249,6 +249,49 @@ class BluetoothService(private val context: Context) {
     }
 
     // ─────────────────────────────────────────────────────────
+    //  Send raw AT command  ← NEW
+    // ─────────────────────────────────────────────────────────
+
+    /**
+     * Sends a raw string command to the HC-05.
+     * Used during device setup to issue AT commands, e.g. "AT+NAME=Room01\r\n"
+     *
+     * The Arduino firmware must be in AT-passthrough mode to forward these
+     * commands to the HC-05. The caller is responsible for formatting the
+     * command correctly (including line endings).
+     *
+     * @param command  Raw command string, e.g. "AT+NAME=Room01\r\n"
+     * @return [SendResult.Success] if written to socket, [SendResult.Failure] otherwise.
+     */
+    suspend fun sendRawCommand(command: String): SendResult = withContext(Dispatchers.IO) {
+        val stream = outputStream
+        if (stream == null) {
+            return@withContext SendResult.Failure("Not connected to any device.")
+        }
+        return@withContext try {
+            stream.write(command.toByteArray(Charsets.UTF_8))
+            stream.flush()
+            Log.d(TAG, "Sent raw command: $command")
+            SendResult.Success
+        } catch (e: IOException) {
+            Log.e(TAG, "Raw command send failed: ${e.message}", e)
+            SendResult.Failure("Failed to send command: ${e.message}")
+        }
+    }
+
+    /**
+     * Waits for the next incoming message from the device.
+     * Used during setup to read AT command responses like "OK\r\n".
+     * Clears the current incomingMessage after reading.
+     */
+    fun consumeLastIncomingMessage(): String? {
+        val msg = _incomingMessage.value
+        _incomingMessage.value = null
+        return msg
+    }
+
+
+    // ─────────────────────────────────────────────────────────
     //  Disconnect
     // ─────────────────────────────────────────────────────────
 
